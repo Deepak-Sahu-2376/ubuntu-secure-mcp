@@ -1,0 +1,50 @@
+[Unit]
+Description=Secure MCP Remote Workstation Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/secure-mcp
+EnvironmentFile=/opt/secure-mcp/.env
+ExecStart=/opt/secure-mcp/.venv/bin/python -m secure_mcp.server
+
+# Graceful shutdown
+KillSignal=SIGTERM
+TimeoutStopSec=20
+Restart=on-failure
+RestartSec=5
+
+# --- Systemd Sandboxing & Workstation Access ---
+# Set NoNewPrivileges=no and remove CapabilityBoundingSet= if using time-boxed sudo elevation.
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=no
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+
+# Explicit writable paths (effective when ProtectSystem=strict is used)
+ReadWritePaths=/workspace /home/ubuntu/.local/share/secure-mcp
+
+# Resource limits for workstation builds (npm, docker, pytest, ML scripts)
+LimitNOFILE=8192
+MemoryMax=4G
+CPUQuota=350%
+
+[Install]
+WantedBy=multi-user.target
+

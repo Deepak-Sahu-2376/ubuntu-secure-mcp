@@ -1,0 +1,34 @@
+{
+  "scopes": ["mcp:read", "mcp:write", "mcp:exec", "mcp:admin"],
+  "access_token_max_ttl_seconds": 900,
+  "risk_tiers": {
+    "tier1_read_only": [
+      "read_file", "list_directory", "search_files", "find_files", "diff_file", "stat_file", "read_binary_info",
+      "sqlite_query", "fetch_docs", "take_screenshot", "clipboard_get",
+      "list_processes", "read_process_logs", "system_info", "list_ports",
+      "list_running_processes", "service_status", "read_journal_logs", "http_request"
+    ],
+    "tier2_workspace_write_exec": [
+      "write_file", "edit_file", "apply_edits", "delete_file", "create_directory",
+      "move_file", "copy_file", "chmod_file", "clipboard_set", "git_control", "run_command",
+      "browser_verify", "start_background_process", "stop_process", "docker_control", "pm2_control"
+    ],
+    "tier3_shell_and_admin": [
+      "shell_open", "shell_exec", "shell_send_input", "shell_read_output", "shell_close",
+      "manage_packages", "service_control", "request_elevation"
+    ]
+  },
+  "command_policy": {
+    "safe_single_commands": ["git", "ls", "cat", "rg", "find", "pytest", "npm", "node", "python3"],
+    "safe_two_token_commands": [["docker", "ps"], ["pm2", "status"]],
+    "blocked_elevation": ["sudo", "su", "pkexec", "doas"],
+    "default_timeout_seconds": 30,
+    "max_timeout_seconds": 120,
+    "max_output_bytes": 65536
+  },
+  "resilience": {
+    "max_concurrent_tools": 4,
+    "rate_limit_requests": 60,
+    "rate_limit_window_seconds": 60
+  }
+}

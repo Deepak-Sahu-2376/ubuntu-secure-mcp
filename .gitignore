@@ -1,0 +1,27 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime logs, databases & temp artifacts
+*.log
+*.jsonl
+*.sqlite
+*.sqlite3
+*.db
+node_modules/
+.DS_Store
+
