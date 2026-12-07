@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Deepak-Sahu-2376/ubuntu-secure-mcp",
-  "description": "Security-hardened Ubuntu Linux workstation MCP server with OAuth 2.1 + PKCE, TOTP elevation, PathJail, and Streamable HTTP.",
+  "description": "Security-hardened Ubuntu MCP server with OAuth 2.1 + PKCE, TOTP sudo, PathJail & Streamable HTTP.",
   "repository": {
     "url": "https://github.com/Deepak-Sahu-2376/ubuntu-secure-mcp",
     "source": "github"
