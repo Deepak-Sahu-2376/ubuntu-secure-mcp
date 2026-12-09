@@ -1,5 +1,7 @@
 # Ubuntu Secure MCP
 
+[![Ubuntu Secure MCP server](https://mcprush.com/badge/ubuntu-secure-mcp/card.svg)](https://mcprush.com/to/ubuntu-secure-mcp?ref=badge)
+
 <!-- mcp-name: io.github.Deepak-Sahu-2376/ubuntu-secure-mcp -->
 
 A production-grade, security-hardened **Model Context Protocol (MCP)** server for controlled remote Ubuntu workstation access over **Streamable HTTP (`/mcp`)** and **`stdio`**.
